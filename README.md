@@ -138,6 +138,12 @@ The project includes a pre-configured authentication source for NetBadge:
 ],
 ```
 
+### Session cookie name when apps share a parent domain
+
+The configs in this repo use the default session cookie name, `SimpleSAMLSessionID` (`session.cookie.name`). That is fine for a single site. If several SimpleSAMLphp deployments run on subdomains of one parent domain, and any of them sets its cookie `domain` to the parent (or a wide scope), browsers send that cookie to all of the others. PHP uses the first cookie of a given name it receives, so a user logged in to two of the apps can be handed the wrong session. The symptom is a redirect loop between the service and the identity provider that a private window does not show.
+
+Give each deployment its own `session.cookie.name` **and** its own `session.authtoken.cookiename` (default `SimpleSAMLAuthToken`). Changing only the first is not enough: SimpleSAMLphp checks the auth-token cookie against the session and rejects the session ("Invalid AuthToken cookie") when a same-named cookie from another app is sent first. Keep both names identical in the container that handles the SAML endpoints and in any application that reads the same session store. Changing them signs users out of the SAML session once.
+
 ## Deployment
 
 ### To AWS
