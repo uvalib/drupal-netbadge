@@ -10,9 +10,14 @@
 # was written; switch back to it once it does.
 FROM docker.io/library/php:8.4.27-apache
 
-# SimpleSAMLphp release to install (the version cirrusid/simplesamlphp:latest carried)
-ARG SSP_VERSION=2.5.0
-ARG SSP_SHA256=39fbe4ab6305da5dfa7478b3ebea6836505f9312a4ac40b9bd55a857d49d0304
+# SimpleSAMLphp release to install. The image runs the dependencies shipped in this "full" release
+# (its own composer.lock), not the composer.json/composer.lock at the root of this repo.
+# 2.5.5 (2026-11-25) is a security release: MDQ metadata binding (GHSA-f5r3-7fq4-pmfw), saml2
+# malformed-XML handling (GHSA-48pv-rhh3-85qr), Twig advisories; 2.5.1 to 2.5.4 were fixes and
+# security releases too. To update: take the new tag's "full" tarball checksum from the GitHub
+# release page (or `gh api repos/simplesamlphp/simplesamlphp/releases/tags/vX.Y.Z`), set both ARGs.
+ARG SSP_VERSION=2.5.5
+ARG SSP_SHA256=3e76b77f18e0759d808088717992062f50eda68a634826969745b6b8744ffcc3
 ENV SSP_DIR=/var/simplesamlphp
 ENV COMPOSER_HOME=/opt/simplesamlphp/.composer
 
