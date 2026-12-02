@@ -8,7 +8,7 @@
 #
 # The ECR mirror (public.ecr.aws/docker/library/php) had no images behind this tag yet when this
 # was written; switch back to it once it does.
-FROM docker.io/library/php:8.4.27-apache
+FROM docker.io/library/php:8.4.28-apache
 
 # SimpleSAMLphp release to install. The image runs the dependencies shipped in this "full" release
 # (its own composer.lock), not the composer.json/composer.lock at the root of this repo.
